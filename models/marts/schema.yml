@@ -1,0 +1,148 @@
+
+version: 2
+
+models:
+
+  - name: dim_customer
+    description: "Customer dimension with SCD Type 1 and Type 2 attributes."
+    columns:
+      - name: customer_key
+        description: "Surrogate key for each customer version."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Natural customer identifier."
+        data_tests:
+          - not_null
+
+      - name: effective_date
+        data_tests:
+          - not_null
+
+      - name: expiration_date
+        data_tests:
+          - not_null
+
+      - name: is_current
+        data_tests:
+          - not_null
+
+  - name: dim_restaurant
+    description: "Restaurant dimension using SCD Type 1."
+    columns:
+      - name: restaurant_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: restaurant_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_menu_item
+    description: "Menu item dimension using SCD Type 1."
+    columns:
+      - name: menu_item_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: item_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_driver
+    description: "Driver dimension using SCD Type 1."
+    columns:
+      - name: driver_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: driver_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: "Continuous calendar dimension."
+    columns:
+      - name: date_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: full_date
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_order_line
+    description: "Transaction fact table with one row per order line."
+    columns:
+      - name: order_line_key
+        description: "Unique order-line surrogate key."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: "Degenerate order dimension."
+        data_tests:
+          - not_null
+
+      - name: customer_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+
+      - name: restaurant_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_restaurant')
+                field: restaurant_key
+
+      - name: menu_item_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_menu_item')
+                field: menu_item_key
+
+      - name: driver_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_driver')
+                field: driver_key
+
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: quantity
+        data_tests:
+          - not_null
+
+      - name: unit_price
+        data_tests:
+          - not_null
+
+      - name: line_total
+        data_tests:
+          - not_null

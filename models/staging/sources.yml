@@ -1,0 +1,24 @@
+
+version: 2
+
+sources:
+  - name: metroeats_raw
+    database: aly6600-509417
+    schema: retail
+    description: Raw MetroEats food-delivery marketplace data.
+
+    tables:
+      - name: fp_orders
+        description: Raw order-line transactions.
+
+      - name: fp_customers
+        description: Customer information and loyalty membership.
+
+      - name: fp_restaurants
+        description: Restaurant profiles and commission rates.
+
+      - name: fp_menu_items
+        description: Restaurant menu items and base prices.
+
+      - name: fp_drivers
+        description: Delivery driver information.

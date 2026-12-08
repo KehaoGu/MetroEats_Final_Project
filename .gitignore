@@ -1,0 +1,13 @@
+
+target/
+dbt_packages/
+logs/
+dbt_env/
+.venv/
+__pycache__/
+.env
+.env.*
+profiles.yml
+.user.yml
+*credentials*.json
+*service-account*.json
